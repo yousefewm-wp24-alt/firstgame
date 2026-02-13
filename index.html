@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Zinnira</title>
+    <style>
+        :root {
+            --primary-pink: #ff4d6d;
+            --soft-pink: #ffccd5;
+            --deep-rose: #c9184a;
+            --gold: #ffb703;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #fff0f3 0%, #ffccd5 100%);
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Animated Floating Hearts Background */
+        .heart-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Hero Section */
+        .container {
+            text-align: center;
+            padding: 50px 20px;
+            max-width: 800px;
+        }
+
+        h1 {
+            color: var(--deep-rose);
+            font-size: 3.5rem;
+            text-shadow: 2px 2px #fff;
+            animation: bounce 2s infinite;
+        }
+
+        .main-card {
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(255, 77, 109, 0.2);
+            border: 5px border 5px solid white;
+            transition: transform 0.3s;
+        }
+
+        .main-card:hover {
+            transform: scale(1.02);
+        }
+
+        p {
+            font-size: 1.4rem;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        /* Interactive Elements */
+        .btn-container {
+            margin-top: 30px;
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .btn-love { background-color: var(--primary-pink); color: white; }
+        .btn-future { background-color: #4cc9f0; color: white; }
+        .btn-promise { background-color: #72efdd; color: #111; }
+
+        button:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Animations */
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        .heart-particle {
+            position: absolute;
+            color: var(--primary-pink);
+            animation: floatUp linear forwards;
+        }
+
+        #message-display {
+            margin-top: 30px;
+            font-weight: bold;
+            color: var(--deep-rose);
+            min-height: 50px;
+            font-size: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="heart-bg" id="heartContainer"></div>
+
+    <div class="container">
+        <h1 id="title">I Love You, Zinnira! ❤️</h1>
+
+        <div class="main-card">
+            <p>To my dearest Zinnira, you are the spark in my life and the person I want to walk beside forever. Every click on this page is a piece of my heart for you!</p>
+            
+            <div id="message-display">Click the buttons below to see how I feel!</div>
+
+            <div class="btn-container">
+                <button class="btn-love" onclick="showMessage('love')">My Love</button>
+                <button class="btn-future" onclick="showMessage('future')">Our Future</button>
+                <button class="btn-promise" onclick="showMessage('promise')">My Promise</button>
+            </div>
+        </div>
+
+        <div style="margin-top: 50px;">
+            <h2 style="color: var(--deep-rose);">Will You Marry Me Someday? 💍</h2>
+            <button class="btn-love" style="background-color: var(--gold); color: black; font-size: 2rem;" onclick="celebrate()">YES! ✨</button>
+        </div>
+    </div>
+
+    <script>
+        // Function to create floating hearts
+        function createHeart() {
+            const container = document.getElementById('heartContainer');
+            const heart = document.createElement('div');
+            heart.classList.add('heart-particle');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+            heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            
+            container.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+
+        setInterval(createHeart, 300);
+
+        // Interaction Logic
+        function showMessage(type) {
+            const display = document.getElementById('message-display');
+            if(type === 'love') {
+                display.innerText = "I love you more than words can ever say. You are my everything!";
+                burstHearts(20);
+            } else if (type === 'future') {
+                display.innerText = "I see such a bright future with you. Building a home, a life, and a family together.";
+                burstHearts(20);
+            } else if (type === 'promise') {
+                display.innerText = "I promise to always do my best, no matter what. I will always protect your smile.";
+                burstHearts(20);
+            }
+        }
+
+        function celebrate() {
+            document.getElementById('title').innerText = "FOREVER & ALWAYS! ✨";
+            document.body.style.backgroundColor = "#ffb703";
+            burstHearts(100);
+            alert("I can't wait to spend the rest of my life with you, Zinnira! 💍❤️");
+        }
+
+        function burstHearts(count) {
+            for(let i=0; i<count; i++) {
+                setTimeout(createHeart, i * 50);
+            }
+        }
+    </script>
+</body>
+</html>
